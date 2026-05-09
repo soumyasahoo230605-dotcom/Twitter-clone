@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Twitter Clone</title>
+</head>
+<body>
+    {% extends 'tweets/base.html' %}
+
+{% block content %}
+
+<div class="tweet-box">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.content }}
+        {{ form.image }}
+        <button type="submit">Tweet</button>
+    </form>
+</div>
+
+{% for tweet in tweets %}
+<div class="tweet">
+    <div class="tweet-header">
+        <strong>@{{ tweet.user.username }}</strong>
+        <span>{{ tweet.created_at|timesince }} ago</span>
+    </div>
+
+    <p>{{ tweet.content }}</p>
+
+    {% if tweet.image %}
+        <img src="{{ tweet.image.url }}">
+    {% endif %}
+</div>
+{% endfor %}
+
+{% endblock %}
+
+</body>
+</html>
